@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>Car Desktop · Tesla</title>
+<style>body{font:16px/1.5 system-ui;background:#17171b;color:#eee;display:grid;place-items:center;height:100vh;margin:0}code{user-select:all;background:#222;padding:4px 8px;border-radius:6px}</style>
+<body><div id="m">Car Desktop으로 돌아가는 중…</div>
+<script>
+var q=location.search;var m=document.getElementById('m');
+var port=(new URLSearchParams(q).get('state')||'').split('.')[1]||'47391';
+if(q){var u='http://localhost:'+port+'/callback'+q;
+  fetch(u,{mode:'no-cors'}).then(function(){m.innerHTML='연결됐습니다. 이 창을 닫으셔도 됩니다.';})
+  .catch(function(){m.innerHTML='Car Desktop이 응답하지 않습니다. 바탕화면의 Tesla 패널에서 로그인을 다시 눌러주세요.';});
+}else m.textContent='잘못된 접근입니다.';
+</script></body></html>
